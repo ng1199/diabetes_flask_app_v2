@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Risk Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>Diabetes Risk Prediction</h2>
+    <form method="post">
+        <label>High Blood Pressure (0 or 1):</label><input name="HighBP"><br>
+        <label>High Cholesterol (0 or 1):</label><input name="HighChol"><br>
+        <label>BMI:</label><input name="BMI"><br>
+        <label>Smoker (0 or 1):</label><input name="Smoker"><br>
+        <label>Physically Active (0 or 1):</label><input name="PhysActivity"><br>
+        <label>Heart Disease or Attack (0 or 1):</label><input name="HeartDiseaseorAttack"><br>
+        <label>General Health (1 to 5):</label><input name="GenHlth"><br>
+        <label>Age (numeric):</label><input name="Age"><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if result %}
+        <h3>Prediction: {{ result }}</h3>
+    {% endif %}
+</body>
+</html>
